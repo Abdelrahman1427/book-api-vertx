@@ -16,7 +16,7 @@ public class BookRepository {
 
     public Future<Void> create(String title, String author, String date) {
         return client
-                .preparedQuery("INSERT INTO books (title, author, published_date) VALUES ($1,$2,$3)")
+                .preparedQuery("INSERT INTO books (title, author, published_date) VALUES ($1,$2,TO_DATE($3, 'DD-MM-YYYY'))")
                 .execute(Tuple.of(title, author, date))
                 .mapEmpty();
     }
@@ -35,7 +35,7 @@ public class BookRepository {
 
     public Future<Void> update(int id, String title, String author, String date) {
         return client
-                .preparedQuery("UPDATE books SET title=$1, author=$2, published_date=$3 WHERE id=$4")
+                .preparedQuery("UPDATE books SET title=$1, author=$2, published_date=TO_DATE($3, 'DD-MM-YYYY') WHERE id=$4")
                 .execute(Tuple.of(title, author, date, id))
                 .mapEmpty();
     }
